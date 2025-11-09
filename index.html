@@ -1,0 +1,159 @@
+# حاسبة محطات الوقود 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حاسبة المخزون</title>
+<style>
+body {
+    font-family: "Tajawal", sans-serif;
+    background: #f2f2f2;
+    padding: 20px;
+}
+table {
+    border-collapse: collapse;
+    margin: auto;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    width: auto;
+}
+th, td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    font-size: 14px;
+    width: 120px;
+}
+th {
+    background: #555;
+    color: #fff;
+}
+.col-91 { background: #c8e6c9; } /* أخضر فاتح */
+.col-95 { background: #ffcdd2; } /* أحمر فاتح */
+.col-d  { background: #fff9c4; } /* أصفر فاتح */
+input {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+}
+.result {
+    font-weight: bold;
+    background: #eee;
+}
+.small-input {
+    width: 60px;
+}
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">حاسبة المخزون</h2>
+
+<table>
+    <tr>
+        <th>البيانات</th>
+        <th class="col-91">91</th>
+        <th class="col-95">95</th>
+        <th class="col-d">D</th>
+    </tr>
+
+    <tr>
+        <td>ادخل الاستهلاك اليومي</td>
+        <td><input type="number" oninput="updateConsumption()" id="daily_91" placeholder="كمية"></td>
+        <td><input type="number" oninput="updateConsumption()" id="daily_95" placeholder="كمية"></td>
+        <td><input type="number" oninput="updateConsumption()" id="daily_d" placeholder="كمية"></td>
+    </tr>
+
+    <tr>
+        <td>كمية الاستهلاك × 7</td>
+        <td><input type="number" id="consumption_91" readonly class="small-input"></td>
+        <td><input type="number" id="consumption_95" readonly class="small-input"></td>
+        <td><input type="number" id="consumption_d" readonly class="small-input"></td>
+    </tr>
+
+    <tr>
+        <td>الكمية المتوفرة في الخزان 1</td>
+        <td><input type="number" oninput="calc()" id="t1_91"></td>
+        <td><input type="number" oninput="calc()" id="t1_95"></td>
+        <td><input type="number" oninput="calc()" id="t1_d"></td>
+    </tr>
+
+    <tr>
+        <td>الكمية المتوفرة في الخزان 2</td>
+        <td><input type="number" oninput="calc()" id="t2_91"></td>
+        <td><input type="number" oninput="calc()" id="t2_95"></td>
+        <td><input type="number" oninput="calc()" id="t2_d"></td>
+    </tr>
+
+    <tr>
+        <td>الكمية المتوفرة في الخزان 3</td>
+        <td><input type="number" oninput="calc()" id="t3_91"></td>
+        <td><input type="number" oninput="calc()" id="t3_95"></td>
+        <td><input type="number" oninput="calc()" id="t3_d"></td>
+    </tr>
+
+    <tr>
+        <td>سعة الخزان 1</td>
+        <td><input type="number" oninput="calc()" id="c1_91"></td>
+        <td><input type="number" oninput="calc()" id="c1_95"></td>
+        <td><input type="number" oninput="calc()" id="c1_d"></td>
+    </tr>
+
+    <tr>
+        <td>سعة الخزان 2</td>
+        <td><input type="number" oninput="calc()" id="c2_91"></td>
+        <td><input type="number" oninput="calc()" id="c2_95"></td>
+        <td><input type="number" oninput="calc()" id="c2_d"></td>
+    </tr>
+
+    <tr>
+        <td>سعة الخزان 3</td>
+        <td><input type="number" oninput="calc()" id="c3_91"></td>
+        <td><input type="number" oninput="calc()" id="c3_95"></td>
+        <td><input type="number" oninput="calc()" id="c3_d"></td>
+    </tr>
+
+    <tr>
+        <td>نسبة المخزون المتوفرة</td>
+        <td class="result" id="r_91">0.20</td>
+        <td class="result" id="r_95">0.20</td>
+        <td class="result" id="r_d">0.20</td>
+    </tr>
+</table>
+
+<script>
+function updateConsumption(){
+    const fuels = ["91","95","d"];
+    fuels.forEach(f => {
+        let daily = +document.getElementById(`daily_${f}`).value || 0;
+        document.getElementById(`consumption_${f}`).value = daily * 7;
+    });
+    calc();
+}
+
+function calc(){
+    const fuels = ["91","95","d"];
+    fuels.forEach(f => {
+        let t1 = +document.getElementById(`t1_${f}`).value || 0;
+        let t2 = +document.getElementById(`t2_${f}`).value || 0;
+        let t3 = +document.getElementById(`t3_${f}`).value || 0;
+        let c1 = +document.getElementById(`c1_${f}`).value || 0;
+        let c2 = +document.getElementById(`c2_${f}`).value || 0;
+        let c3 = +document.getElementById(`c3_${f}`).value || 0;
+
+        let totalAmount = t1 + t2 + t3;
+        let totalCap = c1 + c2 + c3;
+
+        let percent = totalCap ? (totalAmount / totalCap).toFixed(2) : "0.20";
+
+        document.getElementById(`r_${f}`).innerText = percent;
+    });
+}
+</script>
+
+</body>
+</html>
